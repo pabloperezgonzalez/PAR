@@ -176,7 +176,7 @@ MAC no autorizada
 
 El puerto continúa funcionando. Este modo permite bloquear el tráfico no autorizado sin deshabilitar completamente la interfaz.
 
-### 8.2. Modo Restrict
+#### 8.2. Modo Restrict
 El modo **restrict** tiene un comportamiento similar al anterior respecto al tráfico no autorizado, pero además permite generar información de diagnóstico. Por ejemplo, puede:
 
 - Contabilizar violaciones.
@@ -198,7 +198,7 @@ MAC no autorizada
 
 Esto permite al administrador detectar que se están produciendo intentos de acceso no autorizados.
 
-### 8.3. Modo Shutdown
+#### 8.3. Modo Shutdown
 El modo **shutdown** es el comportamiento más restrictivo. Cuando se produce una violación de seguridad, el puerto puede pasar a un estado de error y quedar deshabilitado. Por ejemplo:
 
 ```text
