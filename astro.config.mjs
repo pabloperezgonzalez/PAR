@@ -123,6 +123,23 @@ export default defineConfig({
                 { slug: '03-10-puente-raiz', label: 'UP3.10. Modificación de los parámetros que determinan la selección del puente raíz - CE3.j)' },
               ],
             },
+            {
+              label: '🧮 UP4. Configuración y administración de routers',
+              collapsed: true,
+              items: [
+                { slug: '04-routers', label: 'Introducción' },
+                { slug: '04-1-led-router', label: 'UP4.1. Interpretación de los LED del router - CE4.a)' },
+                { slug: '04-2-acceso-router', label: 'UP4.2. Métodos de acceso al modo de configuración del router - CE4.c)' },
+                { slug: '04-3-arranque-router', label: 'UP4.3. Etapas de la secuencia de arranque del router - CE4.b)' },
+                { slug: '04-4-configuracion-router', label: 'UP4.4. Comandos de configuración y administración básica del router - CE4.d)' },
+                { slug: '04-5-archivos-router', label: 'UP4.5. Archivos de configuración y comandos para gestionarlos - CE4.e)' },
+                { slug: '04-6-estaticas-router', label: 'UP4.6. Configuración de rutas estáticas - CE4.f)' },
+                { slug: '04-7-incidencias-router', label: 'UP4.7. Comandos para el seguimiento y diagnóstico de incidencias - CE4.g)' },
+                { slug: '04-8-dhcp-router', label: 'UP4.8. Configuración del router como servidor DHCP - CE4.h)' },
+                { slug: '04-9-filtrado-router', label: 'UP4.9. Capacidades de filtrado de tráfico del router - CE4.i)' },
+                { slug: '04-10-acl-router', label: 'UP4.10. Gestión de listas de control de acceso (ACL) - CE4.j)' },
+              ],
+            },
           // resto de unidades...
         ],
         },
