@@ -7,7 +7,7 @@ title: 🧮 UP4. Configuración y administración de routers
 | Criterio de evaluación | Tipo | Ponderación |
 |:-----------|:-----:|:-----:|
 | a) Se ha interpretado la información que proporcionan los LED del router. | Teórico | 5 % |
-| b) Se han utilizado distintos métodos para acceder al modo de configuración del router. | Práctico | 10 % |
+| b) Se han utilizado distintos métodos para acceder al modo de configuración del router. | Teórico | 10 % |
 | c) Se han identificado las etapas de la secuencia de arranque del router. | Teórico | 5 % |
 | d) Se han utilizado los comandos para la configuración y administración básica del router. | Práctico | 15 % |
 | e) Se han identificado los archivos que guardan la configuración del router y se han gestionado mediante los comandos correspondientes. | Práctico | 10 % |

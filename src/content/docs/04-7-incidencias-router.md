@@ -7,3 +7,5 @@ title: 🧮 UP4.7. Comandos para el seguimiento y diagnóstico de incidencias - 
 | Criterio de evaluación | Tipo | Ponderación |
 |:-----------|:-----:|:-----:|
 | g) Se han utilizado los comandos proporcionados por el sistema operativo del router que permiten hacer el seguimiento de posibles incidencias. | Práctico | 10 % |
+
+### 1. Introducción

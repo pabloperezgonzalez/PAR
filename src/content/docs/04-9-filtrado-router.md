@@ -7,3 +7,5 @@ title: 🧮 UP4.9. Capacidades de filtrado de tráfico del router - CE4.i)
 | Criterio de evaluación | Tipo | Ponderación |
 |:-----------|:-----:|:-----:|
 | i) Se han descrito las capacidades de filtrado de tráfico del router. | Teórico | 10 % |
+
+### 1. Introducción
