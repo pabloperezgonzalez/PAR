@@ -148,34 +148,7 @@ Ordenador                         Router
 +----------------+                +----------------+
 </pre>
 
-#### 3.3. Parámetros de comunicación
-La comunicación serie de consola suele utilizar los siguientes parámetros:
-
-| Parámetro | Valor habitual |
-|---|---|
-| Velocidad | 9600 bits/s |
-| Bits de datos | 8 |
-| Paridad | Ninguna |
-| Bits de parada | 1 |
-| Control de flujo | Ninguno |
-
-#### 3.4. Acceso al router
-Una vez abierta la terminal, aparecerá el indicador de comandos del router:
-
-```text
-Router>
-```
-
-Desde este momento podremos utilizar los comandos de Cisco IOS. Por ejemplo:
-
-```text
-Router> enable
-Router# configure terminal
-Router(config)# hostname R1
-R1(config)#
-```
-
-#### 3.5. Ventajas e inconvenientes
+#### 3.3. Ventajas e inconvenientes
 **Ventajas:**
 - No necesita una dirección IP configurada.
 - No necesita que funcione la red.
@@ -202,46 +175,7 @@ Para establecer una conexión Telnet necesitamos:
 
 Las líneas VTY (Virtual Teletype) permiten establecer sesiones remotas mediante protocolos como Telnet o SSH.
 
-#### 4.3. Configuración básica de Telnet
-Supongamos que el router tiene configurada la dirección IP `192.168.10.1` en una de sus interfaces. Para habilitar el acceso Telnet mediante contraseña local de línea, podemos utilizar:
-
-```text
-Router> enable
-Router# configure terminal
-Router(config)# line vty 0 4
-Router(config-line)# password cisco123
-Router(config-line)# login
-Router(config-line)# transport input telnet
-Router(config-line)# exit
-Router(config)# end
-```
-
-En este ejemplo:
-- `line vty 0 4`: selecciona las líneas VTY 0 a 4.
-- `password cisco123`: establece una contraseña para esas líneas.
-- `login`: solicita la contraseña al iniciar la sesión.
-- `transport input telnet`: permite conexiones Telnet.
-
-La contraseña del ejemplo es únicamente didáctica y no debe utilizarse en entornos reales.
-
-#### 4.4. Establecer una conexión Telnet
-Desde un ordenador que tenga conectividad con el router podemos ejecutar:
-
-```text
-telnet 192.168.10.1
-```
-
-Si la configuración es correcta, el router solicitará la contraseña:
-
-```text
-Trying 192.168.10.1 ...
-Password:
-Router>
-```
-
-Una vez autenticados, podremos acceder a los diferentes modos de Cisco IOS.
-
-#### 4.5. Ventajas e inconvenientes
+#### 4.3. Ventajas e inconvenientes
 **Ventajas:**
 - Permite administrar el router desde otro equipo de la red.
 - No requiere acceso físico al dispositivo.
@@ -263,72 +197,7 @@ SSH proporciona mecanismos de seguridad que permiten:
 - Evitar que los comandos transmitidos puedan leerse fácilmente mediante una captura de tráfico.
 - Autenticar al dispositivo remoto mediante claves criptográficas.
 
-#### 5.2. Requisitos para configurar SSH
-Para habilitar SSH en un router Cisco necesitamos:
-- Un nombre de dispositivo configurado.
-- Un nombre de dominio.
-- Un usuario local y su contraseña.
-- Unas claves criptográficas RSA.
-- Una dirección IP configurada en una interfaz.
-- Líneas VTY configuradas para aceptar conexiones SSH.
-
-#### 5.3. Configuración básica de SSH
-Supongamos que queremos configurar el router con los siguientes datos:
-
-| Parámetro | Valor |
-|---|---|
-| Nombre del router | R1 |
-| Dominio | aula.local |
-| Usuario | administrador |
-| Dirección IP | 192.168.10.1 |
-| Tipo de acceso | SSH |
-| Versión SSH | 2 |
-
-Ejecutamos los siguientes comandos:
-
-```text
-Router> enable
-Router# configure terminal
-Router(config)# hostname R1
-R1(config)# ip domain-name aula.local
-R1(config)# username administrador secret ClaveSegura123
-R1(config)# crypto key generate rsa
-```
-
-Cuando el sistema solicite el tamaño de la clave RSA, podemos introducir, por ejemplo, 1024 bits si el dispositivo lo admite. En un entorno real debe utilizarse un tamaño y una configuración criptográfica adecuados a las recomendaciones actuales y a las capacidades del equipo. A continuación, habilitamos SSH versión 2:
-
-```text
-R1(config)# ip ssh version 2
-```
-
-Configuramos las líneas VTY:
-
-```text
-R1(config)# line vty 0 4
-R1(config-line)# login local
-R1(config-line)# transport input ssh
-R1(config-line)# exit
-R1(config)# end
-```
-
-Con `login local` indicamos que la autenticación debe realizarse utilizando los usuarios locales configurados en el router. Con `transport input ssh` permitimos conexiones SSH y evitamos que esas líneas acepten Telnet.
-
-#### 5.4. Establecer una conexión SSH
-Desde un ordenador con un cliente SSH podemos ejecutar:
-
-```text
-ssh -l administrador 192.168.10.1
-```
-
-El sistema solicitará la contraseña del usuario. Si la autenticación es correcta, accederemos a la línea de comandos:
-
-```text
-R1>
-```
-
-Desde este momento podremos administrar el router según los permisos y la configuración establecidos.
-
-#### 5.5. Ventajas e inconvenientes
+#### 5.2. Ventajas e inconvenientes
 **Ventajas:**
 - Cifra las comunicaciones.
 - Protege las credenciales.
@@ -434,67 +303,10 @@ La elección depende de la situación:
 
 En redes profesionales debemos evitar Telnet y otros mecanismos que transmitan credenciales sin cifrar.
 
-### 8. Seguridad y buenas prácticas en el acceso al router
-Un router es un dispositivo fundamental para el funcionamiento de una red. Si una persona no autorizada consigue acceder a su configuración, podría modificar rutas, deshabilitar interfaces, cambiar las contraseñas o alterar las reglas de seguridad. Por este motivo, es imprescindible proteger los diferentes métodos de administración.
-
-#### 8.1. Proteger el acceso por consola
-Podemos configurar una contraseña para el acceso mediante consola:
-
-```text
-Router# configure terminal
-Router(config)# line console 0
-Router(config-line)# password Consola123
-Router(config-line)# login
-Router(config-line)# exit
-```
-
-De esta forma, el router solicitará la contraseña cuando alguien intente acceder mediante el puerto de consola. En entornos reales también debemos proteger físicamente el dispositivo y limitar el acceso al armario o sala donde esté instalado.
-
-#### 8.2. Utilizar usuarios locales
-Es recomendable crear usuarios individuales para administrar el router:
-
-```text
-Router(config)# username administrador secret ClaveSegura123
-```
-
-El comando `secret` almacena la contraseña utilizando un mecanismo de protección, en lugar de guardarla como texto directamente visible en la configuración.
-
-#### 8.3. Utilizar SSH en lugar de Telnet
-Siempre que sea posible, debemos utilizar SSH para las conexiones remotas. Una configuración habitual de las líneas VTY sería:
-
-```text
-Router(config)# line vty 0 4
-Router(config-line)# login local
-Router(config-line)# transport input ssh
-```
-
-De esta forma, las líneas VTY utilizarán los usuarios locales y solamente aceptarán conexiones SSH.
-
-#### 8.4. Limitar los accesos de administración
-También es recomendable:
-- Permitir la administración únicamente desde redes autorizadas.
-- Utilizar contraseñas robustas y diferentes para cada dispositivo.
-- Evitar compartir las credenciales entre usuarios.
-- Deshabilitar los servicios de administración que no se utilicen.
-- Mantener actualizado el sistema operativo del router.
-- Realizar copias de seguridad de la configuración.
-
-#### 8.5. Comprobar la configuración de acceso
-Podemos utilizar diferentes comandos para comprobar el estado del dispositivo y sus líneas de administración:
-
-```text
-Router# show running-config
-Router# show users
-Router# show ip interface brief
-Router# show line
-```
-
-> **Importante:** las contraseñas utilizadas en los ejemplos son ficticias y únicamente tienen una finalidad didáctica. En una instalación real deben emplearse credenciales seguras.
-
-### 9. Comparación y selección del método de acceso adecuado
+### 8. Comparación y selección del método de acceso adecuado
 A lo largo de esta unidad hemos estudiado diferentes formas de acceder a un router. Aunque todas permiten administrar el dispositivo, no son equivalentes. La elección dependerá de la ubicación del administrador, del estado de la red, de las características del router y de los requisitos de seguridad.
 
-#### 9.1. Tabla comparativa
+#### 8.1. Tabla comparativa
 
 | Característica | Consola | Telnet | SSH | Web | AUX |
 |---|---|---|---|---|---|
@@ -504,7 +316,7 @@ A lo largo de esta unidad hemos estudiado diferentes formas de acceder a un rout
 | Cifrado de la comunicación | No de forma inherente | No | Sí | Con HTTPS | Depende del sistema |
 | Uso habitual | Configuración inicial | Prácticas o redes controladas | Administración profesional | Routers con interfaz gráfica | Casos específicos |
 
-#### 9.2. Situaciones habituales
+#### 8.2. Situaciones habituales
 **Situación 1. Router recién instalado**
 El router acaba de salir de su embalaje y todavía no tiene ninguna dirección IP configurada. El método más adecuado es la conexión de consola, ya que no depende de la conectividad de red.
 
@@ -520,7 +332,7 @@ Un usuario quiere cambiar la contraseña de la red Wi-Fi o modificar la configur
 **Situación 5. Pérdida de conectividad**
 Un router deja de responder a través de la red y no es posible acceder mediante SSH. Si se dispone de acceso físico, la conexión de consola permite intentar diagnosticar y recuperar el dispositivo.
 
-#### 9.3. Ideas fundamentales
+#### 8.3. Ideas fundamentales
 Debemos recordar los siguientes conceptos:
 1. La conexión de consola es especialmente importante durante la configuración inicial.
 2. Telnet permite administrar un router remotamente, pero no cifra la comunicación.
@@ -529,64 +341,3 @@ Debemos recordar los siguientes conceptos:
 5. El puerto AUX proporciona una alternativa de administración en determinados modelos.
 6. Para modificar la configuración de Cisco IOS debemos acceder al modo de configuración correspondiente.
 7. La administración remota debe protegerse mediante autenticación y mecanismos de comunicación seguros.
-
-### 10. Caso práctico: Métodos de acceso al modo de configuración del router
-Una empresa de informática ha incorporado un router Cisco para gestionar la comunicación entre su red local y otras redes. El administrador de sistemas debe realizar la configuración inicial del dispositivo y posteriormente permitir que otros técnicos puedan administrarlo de forma remota. El router todavía no tiene configurado ningún método de acceso remoto. Por tanto, el administrador deberá conocer las diferentes formas de acceder al dispositivo y seleccionar la más adecuada según las circunstancias.
-
-#### Información del dispositivo
-El router dispone de las siguientes características:
-
-| Elemento | Características |
-|---|---|
-| Modelo | Cisco 2911 |
-| Nombre inicial | Router |
-| Puerto de consola | Console |
-| Interfaces de red | GigabitEthernet 0/0 y 0/1 |
-| Acceso remoto inicial | No configurado |
-| Sistema operativo | Cisco IOS |
-
-La empresa dispone de un ordenador portátil con puerto USB y un cable de consola compatible con el router.
-
-#### Situación 1: configuración inicial mediante consola
-El administrador recibe el router recién instalado. Como todavía no tiene dirección IP ni configuración de acceso remoto, debe conectarse físicamente al dispositivo. Responde a las siguientes cuestiones:
-1. ¿Qué método de acceso debería utilizar el administrador?
-2. ¿Qué puerto del router debe utilizar?
-3. ¿Qué cable necesita para conectar el ordenador al router?
-4. ¿Qué programa puede utilizar desde el ordenador para establecer la conexión?
-5. ¿Es necesario que el router tenga una dirección IP configurada para utilizar este método?
-6. ¿Qué ventajas ofrece este método durante la configuración inicial?
-
-#### Situación 2: acceso remoto mediante Telnet
-Una vez configurado el router, la empresa quiere que los técnicos puedan administrarlo desde otros equipos de la red local. Uno de los técnicos propone utilizar Telnet porque permite acceder al router sin necesidad de desplazarse físicamente hasta él. Responde a las siguientes cuestiones:
-1. ¿Qué diferencia existe entre acceder mediante consola y hacerlo mediante Telnet?
-2. ¿Qué necesita tener configurado el router para permitir conexiones Telnet?
-3. ¿Qué protocolo de transporte utiliza Telnet?
-4. ¿Qué puerto utiliza habitualmente?
-5. ¿Qué problema de seguridad presenta Telnet?
-6. ¿Recomendarías utilizarlo en una red empresarial? Justifica tu respuesta.
-
-#### Situación 3: acceso remoto mediante SSH
-El responsable de seguridad informática revisa la propuesta anterior y decide que los técnicos deben utilizar SSH en lugar de Telnet. Responde a las siguientes cuestiones:
-1. ¿Qué ventajas ofrece SSH frente a Telnet?
-2. ¿Qué protocolo de transporte utiliza SSH?
-3. ¿Qué puerto utiliza habitualmente?
-4. ¿Por qué es importante cifrar las comunicaciones de administración?
-5. ¿Qué información debe configurar el administrador para habilitar SSH en un router Cisco?
-6. ¿Qué programa puede utilizar un técnico para conectarse mediante SSH?
-
-#### Situación 4: administración mediante interfaz web
-Otro técnico propone utilizar un navegador web para administrar el router, ya que considera que resulta más sencillo que utilizar comandos. Responde a las siguientes cuestiones:
-1. ¿En qué consiste la administración mediante interfaz web?
-2. ¿Qué diferencia existe entre administrar el router mediante una interfaz web y hacerlo mediante CLI?
-3. ¿Qué protocolo puede utilizarse para acceder a la interfaz web?
-4. ¿Qué ventaja puede ofrecer una interfaz gráfica a un administrador principiante?
-5. ¿Qué precauciones de seguridad deben adoptarse si se habilita la administración web?
-6. ¿Todos los routers Cisco ofrecen necesariamente las mismas posibilidades de administración web?
-
-#### Seguridad de los métodos de acceso
-La empresa quiere establecer una política de administración de sus routers para evitar accesos no autorizados. Elabora una propuesta que responda a las siguientes cuestiones:
-1. ¿Qué método utilizarías para realizar la configuración inicial?
-2. ¿Qué método utilizarías para la administración remota habitual?
-3. ¿Por qué debería evitarse Telnet?
-4. ¿Qué medidas adicionales aplicarías para proteger el acceso al router?
-5. ¿Qué ventajas tiene limitar la administración remota a determinados equipos o redes?
