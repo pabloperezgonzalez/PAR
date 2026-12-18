@@ -6,7 +6,7 @@ title: 🧮 UP4.4. Comandos de configuración y administración básica del rout
 
 | Criterio de evaluación | Tipo | Ponderación |
 |:-----------|:-----:|:-----:|
-| d) Se han utilizado los comandos para la configuración y administración básica del router. | Práctico | 15 % |
+| d) Se han utilizado los comandos para la configuración y administración básica del router. | Práctico | 10 % |
 
 ### 1. Introducción
 Un router es un dispositivo de red que permite interconectar diferentes redes y dirigir los paquetes de datos entre ellas. Para que pueda realizar correctamente estas funciones, es necesario configurar sus parámetros y comprobar periódicamente su estado. En los criterios anteriores hemos aprendido a interpretar los indicadores LED, identificar las etapas de la secuencia de arranque y utilizar diferentes métodos para acceder al router.

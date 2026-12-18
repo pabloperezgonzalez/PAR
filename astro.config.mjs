@@ -129,8 +129,8 @@ export default defineConfig({
               items: [
                 { slug: '04-routers', label: 'Introducción' },
                 { slug: '04-1-led-router', label: 'UP4.1. Interpretación de los LED del router - CE4.a)' },
-                { slug: '04-2-acceso-router', label: 'UP4.2. Métodos de acceso al modo de configuración del router - CE4.c)' },
-                { slug: '04-3-arranque-router', label: 'UP4.3. Etapas de la secuencia de arranque del router - CE4.b)' },
+                { slug: '04-2-acceso-router', label: 'UP4.2. Métodos de acceso al modo de configuración del router - CE4.b)' },
+                { slug: '04-3-arranque-router', label: 'UP4.3. Etapas de la secuencia de arranque del router - CE4.c)' },
                 { slug: '04-4-configuracion-router', label: 'UP4.4. Comandos de configuración y administración básica del router - CE4.d)' },
                 { slug: '04-5-archivos-router', label: 'UP4.5. Archivos de configuración y comandos para gestionarlos - CE4.e)' },
                 { slug: '04-6-estaticas-router', label: 'UP4.6. Configuración de rutas estáticas - CE4.f)' },

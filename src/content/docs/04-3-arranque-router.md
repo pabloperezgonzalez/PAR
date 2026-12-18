@@ -1,12 +1,12 @@
 ---
-title: 🧮 UP4.3. Etapas de la secuencia de arranque del router - CE4.b)
+title: 🧮 UP4.3. Etapas de la secuencia de arranque del router - CE4.c)
 ---
 
 ### RA4. Administra las funciones básicas de un «router» estableciendo opciones de configuración para su integración en la red.
 
 | Criterio de evaluación | Tipo | Ponderación |
 |:-----------|:-----:|:-----:|
-| b) Se han utilizado distintos métodos para acceder al modo de configuración del router. | Teórico | 10 % |
+| c) Se han identificado las etapas de la secuencia de arranque del router. | Teórico | 10 % |
 
 ### 1. Introducción
 Un router es un dispositivo de red que necesita un sistema operativo para realizar sus funciones de encaminamiento, administración y comunicación entre redes. Al encender un router, este no comienza a funcionar inmediatamente. Antes debe realizar una serie de comprobaciones y operaciones internas que permiten verificar el hardware, cargar el sistema operativo y aplicar la configuración almacenada. A este conjunto de operaciones se le denomina **secuencia de arranque** (*boot sequence*). Conocer este proceso es importante para un administrador de sistemas, ya que permite:

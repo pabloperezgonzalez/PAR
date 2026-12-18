@@ -1,12 +1,12 @@
 ---
-title: 🧮 UP4.2. Métodos de acceso al modo de configuración del router - CE4.c)
+title: 🧮 UP4.2. Métodos de acceso al modo de configuración del router - CE4.b)
 ---
 
 ### RA4. Administra las funciones básicas de un «router» estableciendo opciones de configuración para su integración en la red.
 
 | Criterio de evaluación | Tipo | Ponderación |
 |:-----------|:-----:|:-----:|
-| c) Se han identificado las etapas de la secuencia de arranque del router. | Teórico | 5 % |
+| b) Se han utilizado distintos métodos para acceder al modo de configuración del router. | Teórico | 10 % |
 
 ### 1. Introducción
 Un router es un dispositivo de red que permite interconectar diferentes redes y dirigir el tráfico entre ellas. Para que pueda realizar correctamente estas funciones, es necesario configurarlo y administrarlo. La configuración de un router puede realizarse mediante distintos métodos de acceso. Cada método utiliza un medio de comunicación diferente y presenta unas características específicas en cuanto a comodidad, seguridad y requisitos técnicos.
